@@ -168,3 +168,7 @@ body.light .match .btn.ghost{color:#16060d}
 .srccard{text-decoration:none;color:inherit;display:block}
 .srccard h3{font-family:'Archivo Black';font-size:19px;line-height:1.3}
 .srcgo{display:inline-block;margin-top:14px;color:var(--gold);font-weight:900}
+
+/* Safety: content must never stay invisible if reveal JS/observer fails (tall mobile sections) */
+.reveal{animation:revealSafety .01s linear 4s forwards}
+@keyframes revealSafety{to{opacity:1;transform:none}}

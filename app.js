@@ -7,7 +7,7 @@ const players=[
 {name:"INF.RUSTY",role:"BOMBER",img:"rusty",kills:46,share:15.9,badge:"CHAMPION ROSTER",bio:"The bomber who breaks formations. Rusty's utility and entry damage opened the fights that Roman and Ovi finished during the championship run."},
 {name:"INF.MATRIX",role:"SUPPORT",img:"matrix",kills:2,share:0.7,badge:"CHAMPION ROSTER",bio:"The silent backbone. Matrix's support play — revives, cover, rotations — kept the fraggers alive through the Bangladesh title and the Bangkok campaign."}];
 const MD=window.INF_MATCHES||{updated:'',sources:[],matches:[]};
-const matches=MD.matches;
+const matches=MD.matches.slice().sort((a,b)=>{const rank=t=>t==='live'?0:t==='upcoming'?1:2;const r=rank(a.type)-rank(b.type);if(r)return r;return a.type==='result'?b.date.localeCompare(a.date):a.date.localeCompare(b.date)});
 function matchCard(m){
  const stream=m.stream?`<a class="btn mbtn" href="${m.stream}" target="_blank" rel="noopener">${m.type==='live'?'Watch Live':'Watch Stream'}</a>`:`<span class="btn mbtn disabled" aria-disabled="true">Stream TBA</span>`;
  const result=m.result?`<a class="btn ghost mbtn" href="${m.result}" target="_blank" rel="noopener">Result</a>`:`<span class="btn ghost mbtn disabled" aria-disabled="true">Result Pending</span>`;
@@ -50,8 +50,11 @@ window.openLight=s=>{lightImg.src=s;lightbox.classList.add('open')};
 window.toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
 window.shareSite=()=>{if(navigator.share)navigator.share({title:'TEAM INFINITY',text:"The Top Is Only Where We Begin. #INFinity",url:location.href});else{navigator.clipboard.writeText(location.href);toast('Link copied')}};
 addEventListener('scroll',()=>{const h=document.documentElement;const pr=document.getElementById('progress');if(pr)pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';const tb=document.getElementById('topBtn');if(tb)tb.style.display=h.scrollTop>700?'block':'none'});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let v=0;const step=Math.max(1,end/60);const t=setInterval(()=>{v+=step;if(v>=end){v=end;clearInterval(t)}el.textContent=Math.floor(v).toLocaleString()},24)});e.target.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const revealEls=document.querySelectorAll('.reveal');
+function showReveal(el){if(el.classList.contains('show'))return;el.classList.add('show');el.querySelectorAll('[data-count]').forEach(c=>{const end=+c.dataset.count;let v=0;const step=Math.max(1,end/60);const t=setInterval(()=>{v+=step;if(v>=end){v=end;clearInterval(t)}c.textContent=Math.floor(v).toLocaleString()},24)});el.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')}
+/* threshold must stay 0: tall sections (matches list ~9000px on mobile) can never reach a % threshold, so they stayed opacity:0 forever */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){showReveal(e.target);io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -30px 0px'});revealEls.forEach(el=>io.observe(el))}else{revealEls.forEach(showReveal)}
+setTimeout(()=>revealEls.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)showReveal(el)}),2500);
 const cv=document.getElementById('particles');
 if(cv){const ctx=cv.getContext('2d');let W,H,ps=[];function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}resize();addEventListener('resize',resize);for(let i=0;i<90;i++)ps.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*2.6+.6,s:Math.random()*1.1+.3,c:Math.random()>.5?'#ffc400':'#ff3355'});(function loop(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;p.x+=Math.sin(p.y/40)*.4;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}ctx.beginPath();ctx.arc(p.x%W,p.y,p.r,0,7);ctx.fillStyle=p.c;ctx.globalAlpha=.75;ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(loop)})()}
 
