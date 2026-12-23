@@ -30,7 +30,8 @@ time, group or stream link; leave the field empty ("Stream TBA" /
 17. Navigator E-Sports (Firestorm Rivals, Requiem Arena)
 18. XTE Esports Production (C1 x XTE, Fire Battle)
 19. Importal Esports (Beyond The Throne)
-20. Search: "TEAM INFINITY" Free Fire live tournament Bangladesh
+20. Fallen Esports Organisation (Fallen on Mercy Championship)
+21. Search: "TEAM INFINITY" Free Fire live tournament Bangladesh
 
 Note 24 Dec 2026: matches page was blank on mobile because the tall
 matches section could never reach the 12% IntersectionObserver
