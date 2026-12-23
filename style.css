@@ -111,3 +111,6 @@ body.light .hero,body.light .pagehero{color:#fff}
 body.light .hero .slogan,body.light .pagehero .slogan{color:#fff}
 body.light .btn.ghost{color:#fff;border-color:#ffffff88}
 body.light nav{color:#16060d}
+
+/* theme icon: dark=sun, light=moon */
+.themebtn .icon-moon{display:none}body.light .themebtn .icon-sun{display:none}body.light .themebtn .icon-moon{display:block}
