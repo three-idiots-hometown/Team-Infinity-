@@ -97,4 +97,17 @@ footer{background:#0d0208;color:#fff;padding:60px 5vw;text-align:center;border-t
 .count{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0}.count div{background:#ffffff12;border:1px solid #ffffff2a;border-radius:18px;padding:16px 20px;min-width:92px}.count b{font-family:'Archivo Black';font-size:34px;display:block;color:var(--gold)}
 .source{font-size:13px;opacity:.75}.source a{color:var(--gold)}
 .viewall{margin-top:26px}
-@media(max-width:820px){body{padding-bottom:76px}#topBtn{bottom:92px}}
+@media(max-width:820px){#topBtn{bottom:92px}}
+
+/* nav theme toggle 20261224c */
+.themebtn{-webkit-appearance:none;appearance:none;margin-left:auto;display:flex;align-items:center;gap:8px;background:#ffffff14;color:inherit;border:1px solid #ffffff44;border-radius:14px;padding:10px 13px;cursor:pointer;font-family:'Archivo Black',sans-serif;font-size:11px;letter-spacing:1.5px;transition:.25s}
+.themebtn:hover{border-color:var(--gold);color:var(--gold)}
+.themebtn+.menubtn{margin-left:0}
+body.light .themebtn{background:#16060d10;border-color:#16060d33;color:#16060d}
+.menubtn{-webkit-appearance:none;appearance:none}
+@media(max-width:480px){.themebtn span{display:none}.themebtn{padding:10px}.brand{font-size:14px}}
+
+body.light .hero,body.light .pagehero{color:#fff}
+body.light .hero .slogan,body.light .pagehero .slogan{color:#fff}
+body.light .btn.ghost{color:#fff;border-color:#ffffff88}
+body.light nav{color:#16060d}
