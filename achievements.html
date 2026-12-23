@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achievements — TEAM INFINITY | We Don't Win, We Rule</title><meta name="description" content="Team Infinity achievements: FFWS Bangladesh champion, Bangkok Global Finals, stats and journey.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><div id="progress"></div>
+<nav><a href="index.html" style="display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none"><img data-asset="logo" alt="Team Infinity logo"><div class="brand">TEAM <span>INFINITY</span><div style="font-size:10px;letter-spacing:2px;opacity:.7">BANGLADESH • FREE FIRE</div></div></a>
+<div class="links"><a href="index.html" class="" style="">Home</a><a href="matches.html" class="" style="">Matches</a><a href="players.html" class="" style="">Players</a><a href="achievements.html" class="active" style="color:var(--gold)">Achievements</a><a href="gallery.html" class="" style="">Gallery</a><a href="compare.html" class="" style="">Compare</a><a href="fanzone.html" class="" style="">Fan Zone</a></div><button class="iconbtn" onclick="document.body.classList.toggle('light')" aria-label="theme">◐</button>
+<button class="iconbtn" onclick="drawer.classList.toggle('open')" aria-label="menu">☰ MENU</button></nav>
+<aside id="drawer"><button class="iconbtn close" onclick="drawer.classList.remove('open')">✕</button><a href="index.html">🏠 Home</a><a href="matches.html">⚔️ Matches</a><a href="players.html">👥 Players</a><a href="achievements.html">🏆 Achievements</a><a href="gallery.html">🖼️ Gallery</a><a href="compare.html">📊 Compare</a><a href="fanzone.html">🔥 Fan Zone</a>
+<a href="https://www.facebook.com/infinityespbd" target="_blank" rel="noopener">f Facebook</a><a href="https://www.instagram.com/infinity.ff.official" target="_blank" rel="noopener">◎ Instagram</a></aside>
+<header class="pagehero"><img data-asset="logo" alt="logo" style="width:120px;animation:float 3s ease-in-out infinite"><p class="kicker">TROPHY CABINET</p><h1>Achieve<br>ments</h1><p class="lead" style="margin:16px auto">Born in Bangladesh. Feared on the world stage. The titles, numbers and road behind the skull.</p></header>
+<section class="preview reveal"><div class="grid">
+<div class="card"><div class="big" data-count="165">0</div><p>Championship points — FFWS Bangladesh 2026 Fall</p></div>
+<div class="card"><div class="big" data-count="289">0</div><p>Total team kills at FFWS Global Finals 2026</p></div>
+<div class="card"><div class="big">৳<span data-count="2000000">0</span></div><p>Champion prize money from the Bangladesh Fall title</p></div>
+<div class="card"><div class="big">5.56</div><p>Team kills per room at the Global Finals</p></div></div></section>
+<section class="preview reveal"><p class="tag">TROPHIES</p><h2>Title <span>cabinet</span></h2><div class="grid">
+<div class="card"><div class="big">🏆</div><h3>FFWS Bangladesh 2026 Fall — CHAMPION</h3><p>5 September 2026 • 165 points • 3 Booyahs • ৳2,000,000 • Global Finals slot.</p></div>
+<div class="card"><div class="big">🌏</div><h3>FFWS Global Finals 2026 — Bangkok</h3><p>Represented Bangladesh in Group D; finished 19th overall, $15,000.</p></div>
+<div class="card"><div class="big">💥</div><h3>17-Elimination BOOYAH</h3><p>Week 2 Day 1 Game 3 — 29 points on the world stage.</p></div>
+<div class="card"><div class="big">⚔️</div><h3>FFBPL Season 5 — Invited Team</h3><p>One of six invited teams for the December–January pro league.</p></div></div></section>
+<section class="preview reveal"><p class="tag">GLOBAL FINALS NUMBERS</p><h2>Kill <span>participation</span></h2><div class="panel" id="statBars"></div></section>
+<section class="preview reveal"><p class="tag">THE ROAD</p><h2>Champion <span>journey</span></h2><div class="timeline">
+<div class="event"><b>25 JUNE 2026</b><h3>New Owner Era Begins</h3><p>Asadujjaman Shihab officially announced as Team Infinity's new owner.</p></div>
+<div class="event"><b>5 SEPTEMBER 2026</b><h3>Bangladesh Champions 🏆</h3><p>165 points. FFWS Bangladesh 2026 Fall title — and a ticket to Bangkok.</p></div>
+<div class="event"><b>13 NOVEMBER 2026</b><h3>World-Stage Booyah</h3><p>17 eliminations, 29 points in Global Finals Week 2 Day 1 Game 3.</p></div>
+<div class="event"><b>27 NOVEMBER 2026</b><h3>Last Chance Stage</h3><p>80 points, 11th of 12 — Infinity's Bangkok run ended one step from the final.</p></div>
+<div class="event"><b>31 DECEMBER 2026</b><h3>FFBPL Season 5 Begins</h3><p>Invited team. The next hunt starts.</p></div></div>
+<a class="btn viewall" href="matches.html">See Match Updates →</a></section>
+<footer><img data-asset="logo" alt="logo"><h2 style="font-size:34px">TEAM <span>INFINITY</span></h2>
+<p style="opacity:.75;line-height:1.8"># WE DON'T WIN — WE RULE<br><a href="matches.html" style="color:var(--gold)">Match Updates</a> • <a href="players.html" style="color:var(--gold)">Players</a> • <a href="achievements.html" style="color:var(--gold)">Achievements</a> • <a href="gallery.html" style="color:var(--gold)">Gallery</a><br>Fan-made tribute site. Team names, photos and marks belong to their owners.<br>Built with pride for Bangladesh Free Fire 🇧🇩</p></footer>
+<div class="modal" id="playerModal"><div class="modalbox"><img id="mImg" alt="player"><div class="txt"><button class="iconbtn close" onclick="playerModal.classList.remove('open')">✕</button><span class="badge" id="mBadge"></span><h2 id="mName" style="font-size:42px"></h2><p class="role" id="mRole"></p><p id="mBio" style="line-height:1.8;opacity:.88;margin:16px 0"></p><div id="mStats"></div></div></div></div>
+<div class="modal" id="lightbox" onclick="this.classList.remove('open')"><img id="lightImg" alt="gallery"></div>
+<div class="bottomnav"><a href="index.html" class="">🏠<br>Home</a><a href="matches.html" class="">⚔️<br>Matches</a><a href="players.html" class="">👥<br>Players</a><a href="achievements.html" class="active">🏆<br>Achievements</a><a href="gallery.html" class="">🖼️<br>Gallery</a></div><button id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button><div id="toast"></div>
+<script src="assets.js"></script><script src="app.js"></script></body></html>
